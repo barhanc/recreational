@@ -22,8 +22,11 @@ def cmp(a: int, b: int):
         return 0
 
 
+# Ex.1.
 ans1 = 0
+# Ex.2.
 ans2 = 0
+
 for page in pages:
     if not any(a in page and b in page and page.index(a) > page.index(b) for a, b in rules):
         ans1 += page[len(page) // 2]
