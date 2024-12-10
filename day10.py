@@ -5,7 +5,7 @@ with open("input.txt") as f:
 
 
 # Ex.1.
-def trails(M: list[list[int]], head: tuple[int, int], visited: list[list[int]] | None = None):
+def trails(M: list[list[int]], head: tuple[int, int], visited: list[list[int]] | None = None) -> int:
     h, w = len(M), len(M[0])
     x, y = head
 
@@ -31,7 +31,7 @@ print(sum(trails(M, (i, j)) for i, j in product(range(h), range(w)) if M[i][j] =
 
 
 # Ex.2.
-def trails(M: list[list[int]], head: tuple[int, int]):
+def trails(M: list[list[int]], head: tuple[int, int]) -> int:
     h, w = len(M), len(M[0])
     x, y = head
 
