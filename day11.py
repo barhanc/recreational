@@ -1,6 +1,6 @@
 from math import log10
 
-K = 6
+K = 75
 f = [[None for _ in range(K + 1)] for _ in range(10)]
 
 # fmt:off
