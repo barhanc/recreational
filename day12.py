@@ -6,11 +6,8 @@ with open("input.txt") as file:
 nr, nc = len(M), len(M[0])
 
 
-def inbounds(x, y):
+def inbounds(x: int, y: int) -> bool:
     return 0 <= x < nr and 0 <= y < nc
-
-
-# Ex.1.
 
 
 def perimeter(x: int, y: int) -> int:
@@ -18,33 +15,7 @@ def perimeter(x: int, y: int) -> int:
     return sum(not inbounds(x + dx, y + dy) or M[x + dx][y + dy] != M[x][y] for dx, dy in ds)
 
 
-def visit(x: int, y: int, visited: list[list[bool]]) -> tuple[int, int]:
-    visited[x][y] = True
-
-    ds = ((0, +1), (0, -1), (+1, 0), (-1, 0))
-    A, P = 1, perimeter(x, y)
-
-    for dx, dy in ds:
-        if inbounds(x + dx, y + dy) and M[x + dx][y + dy] == M[x][y] and not visited[x + dx][y + dy]:
-            a, p = visit(x + dx, y + dy, visited)
-            A, P = A + a, P + p
-    return A, P
-
-
-cost = 0
-visited = [[False for _ in range(nc)] for _ in range(nr)]
-
-for x, y in product(range(nr), range(nc)):
-    if not visited[x][y]:
-        A, P = visit(x, y, visited)
-        cost += A * P
-
-print(cost)
-
-# Ex.2.
-
-
-def vertices(x: int, y: int) -> int:
+def corners(x: int, y: int) -> int:
     ds = ((-1, -1), (-1, +1), (+1, -1), (+1, +1))
 
     cond_cx = lambda u, v: (not inbounds(u, y) or M[u][y] != M[x][y]) and (not inbounds(x, v) or M[x][v] != M[x][y])
@@ -60,21 +31,22 @@ def visit(x: int, y: int, visited: list[list[bool]]) -> tuple[int, int]:
     visited[x][y] = True
 
     ds = ((0, +1), (0, -1), (+1, 0), (-1, 0))
-    A, V = 1, vertices(x, y)
+    A, P, C = 1, perimeter(x, y), corners(x, y)
 
     for dx, dy in ds:
         if inbounds(x + dx, y + dy) and M[x + dx][y + dy] == M[x][y] and not visited[x + dx][y + dy]:
-            a, v = visit(x + dx, y + dy, visited)
-            A, V = A + a, V + v
-    return A, V
+            a, p, c = visit(x + dx, y + dy, visited)
+            A, P, C = A + a, P + p, C + c
+    return A, P, C
 
 
-cost = 0
+cost1, cost2 = 0, 0
 visited = [[False for _ in range(nc)] for _ in range(nr)]
 
 for x, y in product(range(nr), range(nc)):
     if not visited[x][y]:
-        A, V = visit(x, y, visited)
-        cost += A * V
+        A, P, C = visit(x, y, visited)
+        cost1 += A * P
+        cost2 += A * C
 
-print(cost)
+print(cost1, cost2)
