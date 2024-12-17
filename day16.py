@@ -54,10 +54,13 @@ print(d := min(dist[t, dir] for dir in (+1, -1, +1j, -1j)))
 
 sets: list[set] = [prev[t, dir] for dir in (+1, -1, +1j, -1j) if dist[t, dir] == d]
 unique = set()
+seen = set()
 while sets:
     s = sets.pop()
     unique |= {pos for pos, _ in s}
-    for x in s:
+    for x in s - seen:
         sets.append(prev[x])
+        seen.add(x)
+
 
 print(1 + len(unique))
