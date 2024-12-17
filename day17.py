@@ -1,5 +1,6 @@
 """
-Input
+Disassembled input
+
 0: bst 4 :: B = A % 8       
 1: bxl 1 :: B = B ^ 1
 2: cdv 5 :: C = A >> B  
@@ -8,6 +9,8 @@ Input
 5: adv 3 :: A = A >> 3        
 6: out 5 :: print B % 8          
 7: jnz 0 :: if A > 0: goto 0
+
+Reduction
 
 B = A % 8
 B = B ^ 1  = (A % 8) ^ 1
@@ -26,7 +29,6 @@ reg, ans = 64196994, []
 while reg > 0:
     ans.append(out(reg))
     reg >>= 3
-
 print(ans)
 
 
