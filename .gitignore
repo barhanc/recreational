@@ -1,4 +1,6 @@
 *.txt
+.vscode
+*.out
 
 
 # Byte-compiled / optimized / DLL files
