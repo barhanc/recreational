@@ -1,7 +1,6 @@
 #include <map>
 #include <numeric>
 #include <ranges>
-#include <vector>
 
 #include "utils.hpp"
 
