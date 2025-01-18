@@ -6,10 +6,13 @@ d01:
 	$(CC) $(CFLAGS) d01.cpp -o d01.out
 d02:
 	$(CC) $(CFLAGS) d02.cpp -o d02.out
+d03:
+	$(CC) $(CFLAGS) d03.cpp -o d03.out
 
 all:
 	make d01
 	make d02
+	make d03
 
 
 clean:
