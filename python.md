@@ -1,0 +1,63 @@
+* In Python 3.8+ you can compute inverse of `a` modulo `m` using built-in (not from `math` module)
+  `pow` function like this
+  ```python
+  b = pow(a, -1, m)
+  assert((a * b - 1) % m == 0)
+  ```
+
+* Python has built-in `divmod` function which returns the quotient and the remainder
+  ```python
+  q, r = divmod(n, d)
+  ```
+
+* When working with 2-D vectors represented as `tuple[int, int]` you can use built-in complex
+  numbers instead. You can easily 
+  * compute linear combination of vectors
+  ```python
+  z1 = x1 + y1 * 1j
+  z2 = x2 + y2 * 1j
+  z = a*z1 + b*z2
+  ```
+  * rotate vector `x+y*1j` by an angle using multiplication by a suitable complex number
+    $\mathrm{e}^{\mathrm{i} \theta}$, e.g. `1j` for 90 degrees.
+
+* Don't forget about `@functools.cache` decorator which makes memoization a breeze.
+
+* There is `cmath` library for complex number mathematical functions.
+
+* Using `collections.Counter` is useful. It is basically a histogram.
+
+* In Python there is `for else` construct
+  ```python
+  for x in iterable:
+    if cond(x):
+      # do something if condition is true
+      break
+    # do something
+  else:
+    # do something if the for loop was not interrupted using break or iterable is empty
+  ```
+
+* What is the difference between Python `Generator`, `Iterator` and `Iterable`?
+  Well, `Iterator` is just an instance of a class which implements two special methods: `__next__()` (which returns the next elemnt from the iterated sequence, duh) and `__iter__()` which returns `self`.
+  
+  Now `Iterable` is an instance of a class that implements `__iter__()` method which returns some `Iterator` and as such enables one to iterate over it.
+
+  Finally `Generator` is a special object constructed using either the `yield` keyword in the function implementation or the *generator expression* e.g.
+  ```python
+  def squares(n: int):
+    for i in range(n):
+      yield i**2
+  ```
+  ```python
+  (i**2 for i in range(n))
+  ```
+  are examples of generators (and these are equivalent).
+
+  NOTE: **Every generator is an iterator (as generator implements the abstract iterator interface).**
+
+  You may want to use a custom iterator, rather than a generator, when you need a class with somewhat complex state-maintaining behavior, or want to expose other methods besides `__next__` (and `__iter__` and `__init__`). Most often, a generator (sometimes, for sufficiently simple needs, a generator expression) is sufficient, and it's simpler to code because state maintenance (within reasonable limits) is basically "done for you" by the frame getting suspended and resumed.
+
+*  With duck typing, an object is of a given type if it has all methods and properties required by that type. Duck typing is an application of the duck test—"If it walks like a duck and it quacks like a duck, then it must be a duck"
+
+* There is `.bit_count()` method to count bits of the `int`. (since Python 3.10)
