@@ -79,8 +79,8 @@ Python
 * **Context managers** allow you to allocate and release resources precisely when you want to. The
   most widely used example of context managers is the with statement.
   ```python
-  with open('some_file', 'w') as opened_file:
-      opened_file.write('Hola!')
+  with open('some_file', 'w') as file:
+      file.write('Hola!')
   ```
   At the very least a context manager has an `__enter__` and `__exit__` method defined. 
   ```python
@@ -106,10 +106,3 @@ Python
       finally:
           f.close()
   ```
-
-
-Algorithms & Data Structures
-----------------------------
-* TODO: How does hashmap work? Cormen
-* TODO: Dynamic Programming. Cormen
-* TODO: Disjoint set data structure. Cormen
