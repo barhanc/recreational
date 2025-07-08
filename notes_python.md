@@ -106,3 +106,13 @@ Python
       finally:
           f.close()
   ```
+
+* To check whether a number `n` in the given range (e.g. `int32`) is a power of some number `k` you
+  just have to check if `k**p % n == 0` where `p` is the greatest number such that `k**p` is still
+  in the given range.
+
+* TODO: Clean code
+
+* TODO: Testing in Python
+
+* TODO: Linters, formatters, type checking
