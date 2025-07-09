@@ -107,12 +107,22 @@ Python
           f.close()
   ```
 
+* `bisect` from `bisect` module in std library returns and index `i` which for a given array `xs`
+  and target `y` partitions the array into two halves such that `all(x <= y for x in xs[:i])` and
+  `all(x > y for x in xs[i:])`
+
 * To check whether a number `n` in the given range (e.g. `int32`) is a power of some number `k` you
   just have to check if `k**p % n == 0` where `p` is the greatest number such that `k**p` is still
   in the given range.
 
-* TODO: Clean code
+* PEP (Python Enhancement Proposal) jest oficjalnym dokumentem informacyjnym dla społeczności
+  programistów Pythona. Dokumenty tego typu służą między innymi jako dokumentacja nowych funkcji
+  języka.
 
-* TODO: Testing in Python
-
+* TODO: PIP (Package Installer for Python), publishing, wheels, etc.
+* TODO: Decorators
 * TODO: Linters, formatters, type checking
+* TODO: Testing in Python
+* TODO: Clean code
+* TODO: Git
+* TODO: CI/CD pipelines
