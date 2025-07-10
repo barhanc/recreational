@@ -107,9 +107,12 @@ Python
           f.close()
   ```
 
-* `bisect` from `bisect` module in std library returns and index `i` which for a given array `xs`
-  and target `y` partitions the array into two halves such that `all(x <= y for x in xs[:i])` and
-  `all(x > y for x in xs[i:])`
+* `bisect` from `bisect` module in standard library returns and index `i` which for a given array
+  `xs` and target `y` partitions the array into two halves such that `all(x <= y for x in xs[:i])`
+  and `all(x > y for x in xs[i:])`
+
+* `heapq` is VERY useful as it is a good, standard implementation of a min/max heap data structure
+  that you can use.
 
 * To check whether a number `n` in the given range (e.g. `int32`) is a power of some number `k` you
   just have to check if `k**p % n == 0` where `p` is the greatest number such that `k**p` is still
@@ -119,10 +122,17 @@ Python
   programistów Pythona. Dokumenty tego typu służą między innymi jako dokumentacja nowych funkcji
   języka.
 
+* What I like the most about Python: in general it is a language which enables to write code that is
+  concise, easy-to-read and powerful at the same time. Examples of this are: powerful list
+  comprehensions and generator expressions which combined with (batteries-included) standard library
+  functions like `all`, `any`, `sum` etc. enable to represent complex operations in a concise but
+  easy-to-read and elegant (cough cough looking at you C++) way. 
+  
+  One feature that I don't particularly like in Python (except for the performance) is the lack of truly private/protected fields and methods in classes.
+
 * TODO: PIP (Package Installer for Python), publishing, wheels, etc.
 * TODO: Decorators
 * TODO: Linters, formatters, type checking
 * TODO: Testing in Python
 * TODO: Clean code
-* TODO: Git
-* TODO: CI/CD pipelines
+
