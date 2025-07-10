@@ -112,7 +112,7 @@ Python
   and `all(x > y for x in xs[i:])`
 
 * `heapq` is VERY useful as it is a good, standard implementation of a min/max heap data structure
-  that you can use.
+  that you can use. It is arguably better (and objectively faster) than `queue.PriorityQueue` although the API is a bit less intuitive.
 
 * To check whether a number `n` in the given range (e.g. `int32`) is a power of some number `k` you
   just have to check if `k**p % n == 0` where `p` is the greatest number such that `k**p` is still
@@ -128,7 +128,8 @@ Python
   functions like `all`, `any`, `sum` etc. enable to represent complex operations in a concise but
   easy-to-read and elegant (cough cough looking at you C++) way. 
   
-  One feature that I don't particularly like in Python (except for the performance) is the lack of truly private/protected fields and methods in classes.
+  One feature that I don't particularly like in Python (except for the lack of performance) is the
+  lack of truly private/protected fields and methods in classes.
 
 * TODO: PIP (Package Installer for Python), publishing, wheels, etc.
 * TODO: Decorators
