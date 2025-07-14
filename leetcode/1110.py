@@ -1,0 +1,46 @@
+"""
+Given the root of a binary tree, each node in the tree has a distinct value.
+
+After deleting all nodes with a value in to_delete, we are left with a forest (a disjoint union of
+trees).
+
+Return the roots of the trees in the remaining forest. You may return the result in any order.
+"""
+
+
+# Definition for a binary tree node.
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+
+from typing import Optional
+
+
+class Solution:
+    def delNodes(
+        self,
+        root: Optional[TreeNode],
+        to_delete: list[int],
+        parent: Optional[TreeNode] = None,
+    ) -> list[TreeNode]:
+        if not root:
+            return []
+
+        if root.val in to_delete:
+            to_delete.pop(to_delete.index(root.val))
+            
+            if parent and parent.left is root:
+                parent.left = None
+            
+            if parent and parent.right is root:
+                parent.right = None
+
+            return self.delNodes(root.left, to_delete, None) + self.delNodes(root.right, to_delete, None)
+
+        if not parent:
+            return [root] + self.delNodes(root.left, to_delete, root) + self.delNodes(root.right, to_delete, root)
+
+        return self.delNodes(root.left, to_delete, root) + self.delNodes(root.right, to_delete, root)
