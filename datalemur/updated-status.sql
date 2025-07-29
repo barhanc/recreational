@@ -23,14 +23,14 @@ advertiser's status based on the payment status. The following table provides a 
 transitions:
 
 #	Current Status	Updated Status	Payment on Day T
-1	NEW	EXISTING	Paid
-2	NEW	CHURN	Not paid
-3	EXISTING	EXISTING	Paid
-4	EXISTING	CHURN	Not paid
-5	CHURN	RESURRECT	Paid
-6	CHURN	CHURN	Not paid
-7	RESURRECT	EXISTING	Paid
-8	RESURRECT	CHURN	Not paid
+1	NEW	            EXISTING	    Paid
+2	NEW	            CHURN	        Not paid
+3	EXISTING	    EXISTING	    Paid
+4	EXISTING	    CHURN	        Not paid
+5	CHURN	        RESURRECT	    Paid
+6	CHURN	        CHURN	        Not paid
+7	RESURRECT	    EXISTING	    Paid
+8	RESURRECT	    CHURN	        Not paid
 
 - "Current Status" columsn: Represents the advertiser's current status.
 
