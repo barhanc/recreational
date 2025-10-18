@@ -18,12 +18,12 @@ import nn
 def compute_grad_x_fd(f: nn.Layer, x: NDArray, i: tuple[int, ...], j: tuple[int, ...], eps: float = 1e-8) -> float:
     dx = np.zeros_like(x)
     dx[i] = eps
-    dy = f.__call__(x + dx, training=True) - f.__call__(x - dx, training=True)
+    dy = f.forward(x + dx, training=True) - f.forward(x - dx, training=True)
     return dy[j] / (2 * dx[i])
 
 
 def compute_grad_x_bp(f: nn.Layer, x: NDArray, i: tuple[int, ...], j: tuple[int, ...]) -> float:
-    y = f.__call__(x, training=True)
+    y = f.forward(x, training=True)
     grad_y = np.zeros_like(y)
     grad_y[j] = 1.0
     grad_x = f.backward(grad_y)
@@ -36,7 +36,7 @@ def compute_grad_params_backprop(
     idxs: list[tuple[int, ...]],
     j: tuple[int, ...],
 ) -> list[float]:
-    y = f.__call__(x, training=True)
+    y = f.forward(x, training=True)
     grad_y = np.zeros_like(y)
     grad_y[j] = 1.0
     f.backward(grad_y)
@@ -65,7 +65,7 @@ def compute_grad_params_finite_diff(
         f1.parameters()[k][i] += eps
         f2.parameters()[k][i] -= eps
 
-        dy = f1.__call__(x, training=True) - f2.__call__(x, training=True)
+        dy = f1.forward(x, training=True) - f2.forward(x, training=True)
         grads.append(dy[j] / (2 * eps))
 
     return grads
