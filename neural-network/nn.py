@@ -7,6 +7,7 @@ from abc import abstractmethod, ABC
 from typing import Optional, Literal
 
 import numpy as np
+
 from numpy.typing import NDArray, DTypeLike
 
 type FloatType = np.float32 | np.float64
@@ -320,6 +321,10 @@ class LayerNorm(Layer): ...
 class MultiHeadSelfAttention(Layer): ...
 
 
+# ==================================================================================================
+# ==================================================================================================
+
+
 def softmax(x: NDArray[FloatType]) -> NDArray[FloatType]:
     m = x.max(axis=1, keepdims=True)
     y: NDArray[FloatType] = xp.exp(x - m)
@@ -327,7 +332,7 @@ def softmax(x: NDArray[FloatType]) -> NDArray[FloatType]:
 
 
 def sigmoid(x: NDArray[FloatType]) -> NDArray[FloatType]:
-    return 1 / 1 + xp.exp(-x)
+    return 1 / (1 + xp.exp(-x))
 
 
 # ==================================================================================================
@@ -405,7 +410,7 @@ if __name__ == "__main__":
     from tqdm import trange
     from mnists import MNIST
 
-    print(xp)
+    print(xp.__name__)
 
     def onehot(y: NDArray, dtype: DTypeLike = np.float32) -> NDArray:
         one_hot = np.zeros((y.shape[0], np.max(y) + 1))
